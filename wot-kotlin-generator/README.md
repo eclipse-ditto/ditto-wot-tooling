@@ -151,4 +151,4 @@ The idea for the WoT Kotlin Generator and the first implementation of the code g
 
 - [Eclipse Ditto](https://www.eclipse.org/ditto/) - IoT middleware for digital twins
 - [Web of Things (WoT)](https://www.w3.org/WoT/) - W3C Web of Things specification
-- [Eclipse Ditto WoT API](https://github.com/eclipse-ditto/ditto/tree/master/wot) - Ditto's WoT API implementation
+- [Eclipse Ditto WoT API](https://github.com/eclipse-ditto/ditto/tree/main/wot) - Ditto's WoT API implementation

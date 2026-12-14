@@ -648,7 +648,7 @@ When reporting issues, please include:
 ## Related Projects
 
 - [Eclipse Ditto](https://www.eclipse.org/ditto/) - IoT platform for device management
-- [Eclipse Ditto WoT API](https://github.com/eclipse-ditto/ditto/tree/master/wot) - Web of Things API implementation
+- [Eclipse Ditto WoT API](https://github.com/eclipse-ditto/ditto/tree/main/wot) - Web of Things API implementation
 - [KotlinPoet](https://github.com/square/kotlinpoet) - Kotlin code generation library
 
 ## Project Status
