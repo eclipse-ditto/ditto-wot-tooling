@@ -18,6 +18,7 @@ import org.eclipse.ditto.json.JsonObject
 import org.eclipse.ditto.wot.model.DataSchemaType
 import org.eclipse.ditto.wot.model.SingleDataSchema.DataSchemaJsonFields
 import org.eclipse.ditto.wot.model.ThingModel
+import org.eclipse.ditto.wot.openapi.generator.Utils.applyExamples
 import org.eclipse.ditto.wot.openapi.generator.Utils.extractDeprecationNotice
 import java.math.BigDecimal
 import kotlin.jvm.optionals.getOrNull
@@ -87,7 +88,7 @@ object AttributeSchemaResolver {
 
     /**
      * Injects schema options and metadata into an OpenAPI schema.
-     * Handles readOnly, writeOnly, minimum, maximum, format, pattern, enum, and const values.
+     * Handles readOnly, writeOnly, minimum, maximum, format, pattern, enum, const, and examples values.
      *
      * @param jsonObject The JSON object containing schema options
      * @param schema The OpenAPI schema to inject options into
@@ -96,6 +97,7 @@ object AttributeSchemaResolver {
     fun injectSchemaOptions(jsonObject: JsonObject, schema: Schema<*>): Schema<*>? {
         schema.readOnly = jsonObject.getValue(DataSchemaJsonFields.READ_ONLY).orElse(false)
         schema.writeOnly = jsonObject.getValue(DataSchemaJsonFields.WRITE_ONLY).orElse(false)
+        applyExamples(jsonObject, schema)
         when (schema) {
             is IntegerSchema, is NumberSchema -> {
                 when (schema) {
@@ -301,6 +303,7 @@ object AttributeSchemaResolver {
             schema1.writeOnly != schema2.writeOnly ||
             schema1.const != schema2.const ||
             schema1.enum != schema2.enum ||
+            schema1.examples != schema2.examples ||
             schema1.minimum != schema2.minimum ||
             schema1.maximum != schema2.maximum) {
             return false
