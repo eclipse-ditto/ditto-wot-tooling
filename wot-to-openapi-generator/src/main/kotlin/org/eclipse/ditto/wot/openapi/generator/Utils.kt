@@ -12,6 +12,7 @@
  */
 package org.eclipse.ditto.wot.openapi.generator
 
+import io.swagger.v3.core.util.Json31
 import io.swagger.v3.oas.models.OpenAPI
 import io.swagger.v3.oas.models.media.*
 import io.swagger.v3.oas.models.media.ArraySchema
@@ -236,6 +237,7 @@ object Utils {
     ): Schema<*> {
         schema.readOnly(wotSchema.isReadOnly).writeOnly(wotSchema.isWriteOnly)
         val wotJson = wotSchema.toJson()
+        applyExamples(wotJson, schema)
         when (schema) {
             is IntegerSchema, is NumberSchema -> {
                 wotJson.getValue("minimum")?.getOrNull()?.let {
@@ -284,6 +286,23 @@ object Utils {
             }
         }
         return createComplexTypeStructureIfNeeded(wotSchema, schema, featureName, propertyOrAction, openAPI)
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    internal fun applyExamples(wotJson: JsonObject, schema: Schema<*>) {
+        val examples = wotJson.getValue("examples").getOrNull()?.takeIf { it.isArray && !it.isNull } ?: return
+        // An example of another type than its schema fails the serialization of the whole document.
+        Json31.mapper().readValue(examples.toString(), List::class.java)
+            .filter { example ->
+                when (schema) {
+                    is StringSchema -> example is String
+                    is IntegerSchema, is NumberSchema -> example is Number
+                    is BooleanSchema -> example is Boolean
+                    else -> example != null
+                }
+            }
+            .takeIf { it.isNotEmpty() }
+            ?.let { (schema as Schema<Any?>).examples = it }
     }
 
     private fun createComplexTypeStructureIfNeeded(

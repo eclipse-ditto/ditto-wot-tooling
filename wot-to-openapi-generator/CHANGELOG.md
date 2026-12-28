@@ -5,6 +5,12 @@ All notable changes to the **WoT to OpenAPI generator** are documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `examples` of WoT data schemas are now carried over into the generated OpenAPI schemas.
+
 ## [1.2.1] - [1.2.3]
 
 No changes to this module. The repository is released under a single shared version, so
